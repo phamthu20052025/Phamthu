@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260814-03-6876569","C":{"Abril Fatface":"YACgEZbkUVE,0","Alfa Slab One":"YACgEYS9sJU,0","Anton":"YACgEcYqQ-A,0","Archivo":"YAHO2-t-jNE,0","Arial":"YAGyDvJ_4Ts,0","Bebas Neue":"YACgESME5ew,0","Bricolage Grotesque":"YAFyMcdwzpc,0","Canva Sans":"YAFLd8sKbwc,2","Caveat":"YALBs2ploWQ,0","Comic Sans MS":"YAHO2VMiyZo,0","Cormorant Garamond":"YAFdJhX-538,0","Courier New":"YAGzXiGs0_8,0","DM Sans":"YAD1aU3sLnI,0","DM Serif Display":"YAD1aYG82rc,0","Forum":"YACgEcnnqB4,0","Fraunces":"YAEul-FRQw4,0","Georgia":"YAGzXkO0pEM,0","Helvetica Neue":"YAFcf6CtJfI,0","Impact":"YAFcfnjI7Vk,0","Inter":"YAFdJvSyp_k,3","Iowan Old Style":"YAGNIFa8j9o,0","Jacques Francois":"YAHO2a5g66Q,0","JetBrains Mono":"YAFdJksXcAk,0","Libre Baskerville":"YACgEUFdPdA,0","Manrope":"YAHO2b2feC4,0","Merriweather":"YACgEXvHxxs,0","Montserrat":"YADLjI9qxTA,0","Nunito":"YACgEX8C5Gg,0","Oleo Script":"YACgEQQ14jI,0","Phantom Sans":"YAHO2E8Pb88,0","Playfair Display":"YACgEYmuCJE,0","Poppins":"YAFdJjbTu24,1","Press Start 2P":"YAFyGr-8pmQ,0","Quicksand":"YADWjpfPmdk,0","Raleway":"YACgEVg3xZg,0","Segoe UI":"YAHNdRD1Klw,0","Source Sans 3":"YAG4lO1Mj10,0","Spectral":"YAHO2rVUHIM,0","Times New Roman":"YAGzXW3gftg,0","Times":"YAGzXW3gftg,0","Ubuntu":"YACgERDU--Q,0","Work Sans":"YAGXhLOKv44,0","Yellowtail":"YACgEYG4kG4,0","ui-monospace":"YADlN8CFZ8Q,0","ui-sans-serif":"YACkoN-xg4g,0"}}');</script><script src="/_sdk/7949ff62d67710d5.telemetry_sdk.js" integrity="sha512-KIvXA82Di44YY/RH9/63A9MuTuavYgDFG8PfErJn7Wli4K0LAOk+coo/aPXk3+ZNL96nHh9VYD4PE+fLes+laQ=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghép Nối Kim Loại</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/7c520c0d71d7a06d.element_sdk.js" integrity="sha512-ZRhMhUorW8pmwd91OvkYXfNJMO7l1l3Dt8LinTPHSEXBz3TUAFKfKOO3bQE/KGcQJm6I4Ho+kKNLS9QZB8wyew=="></script>
+  <script src="/_sdk/0e8d3a91e1c6f495.data_sdk.js" integrity="sha512-c00oDoGjsMgluCLLEyVl3suwEkgjOGGplVFbsilUoBg4aMKNmsL3mwsc9r0dPn95qiSZyjBousQXgROkAW7p/w=="></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Quicksand', sans-serif; }
+    .line-correct { stroke: #22c55e; stroke-width: 3; animation: drawLine 0.5s ease forwards; }
+    .line-wrong { stroke: #ef4444; stroke-width: 3; stroke-dasharray: 8 4; animation: drawLine 0.3s ease forwards; }
+    @keyframes drawLine { from { opacity: 0; } to { opacity: 1; } }
+    .item-correct { border-color: #22c55e !important; background: #f0fdf4 !important; }
+    .item-wrong { animation: shake 0.4s ease; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+    .selected-a { border-color: #3b82f6 !important; background: #eff6ff !important; box-shadow: 0 0 0 3px rgba(59,130,246,0.3); }
+    .selected-b { border-color: #8b5cf6 !important; background: #f5f3ff !important; box-shadow: 0 0 0 3px rgba(139,92,246,0.3); }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white overflow-auto">
+  <div id="app" class="w-full h-full flex flex-col items-center p-4"><!-- Start Screen -->
+   <div id="startScreen" class="flex flex-col items-center justify-center flex-1 w-full max-w-4xl text-center gap-8">
+    <h1 id="titleText" class="text-7xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">Ghép nối tính chất kim loại</h1>
+    <p class="text-4xl text-slate-300">Nhập tên đội và bắt đầu ghép nối ứng dụng với tính chất của kim loại</p><input id="teamInput" type="text" placeholder="Tên đội..." class="w-full px-6 py-4 rounded-xl bg-slate-800 border-2 border-slate-600 text-white text-center text-4xl focus:outline-none focus:border-cyan-400"> <button id="startBtn" class="px-10 py-4 bg-cyan-500 hover:bg-cyan-400 rounded-xl font-bold text-4xl transition">Bắt đầu</button> <button id="showRankBtn" class="px-8 py-3 bg-slate-700 hover:bg-slate-600 rounded-lg text-2xl transition">Bảng xếp hạng</button>
+   </div><!-- Game Screen -->
+   <div id="gameScreen" class="hidden flex-col w-full max-w-4xl flex-1 gap-4">
+    <div class="flex justify-between items-center">
+     <div id="scoreDisplay" class="text-4xl font-bold text-cyan-400">
+      Điểm: 0/10
+     </div>
+     <div id="timerDisplay" class="text-4xl font-bold text-purple-400">
+      ⏱ 0s
+     </div>
+    </div>
+    <div class="relative flex-1 flex">
+     <svg id="linesSvg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+     <div class="flex justify-between w-full gap-4">
+      <div id="colA" class="flex flex-col gap-3 flex-1"></div>
+      <div id="colB" class="flex flex-col gap-3 flex-1"></div>
+     </div>
+    </div>
+    <div id="resultArea" class="hidden text-center py-4 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-xl border-2 border-cyan-400">
+     <p id="resultText" class="text-5xl font-bold text-cyan-400"></p><button id="backBtn" class="mt-6 px-8 py-3 bg-cyan-500 hover:bg-cyan-400 rounded-lg text-2xl font-bold transition">Quay lại</button>
+    </div>
+   </div><!-- Leaderboard Screen -->
+   <div id="leaderScreen" class="hidden flex-col w-full max-w-2xl flex-1 gap-4">
+    <h2 class="text-5xl font-bold text-center text-cyan-400">🏆 Bảng xếp hạng</h2>
+    <div id="leaderList" class="flex flex-col gap-3 overflow-auto flex-1"></div>
+    <div class="flex gap-2"><button id="backFromRank" class="flex-1 px-4 py-3 bg-slate-700 hover:bg-slate-600 rounded-lg transition text-2xl">Quay lại</button> <button id="clearBtn" class="px-4 py-3 bg-red-600 hover:bg-red-500 rounded-lg transition text-2xl">Xoá BXH</button>
+    </div>
+    <div id="deleteConfirm" class="hidden flex flex-col gap-3 bg-slate-800 p-6 rounded-xl border-2 border-slate-600"><label class="text-2xl text-slate-300">Nhập mật khẩu để xoá:</label> <input id="pwInput" type="password" class="px-4 py-3 rounded-lg bg-slate-700 border-2 border-slate-600 text-white focus:outline-none text-2xl">
+     <div class="flex gap-2"><button id="confirmDelete" class="flex-1 px-3 py-3 bg-red-600 hover:bg-red-500 rounded-lg text-xl">Xác nhận</button> <button id="cancelDelete" class="flex-1 px-3 py-3 bg-slate-600 hover:bg-slate-500 rounded-lg text-xl">Huỷ</button>
+     </div>
+     <p id="pwError" class="hidden text-red-400 text-2xl">Sai mật khẩu!</p>
+    </div>
+   </div>
+  </div>
+  <script>
+const defaultConfig = { game_title: "Ghép nối tính chất kim loại" };
+let config = { ...defaultConfig };
+
+// Element SDK
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (c) => {
+    config = c;
+    document.getElementById('titleText').textContent = c.game_title || defaultConfig.game_title;
+  },
+  mapToCapabilities: (c) => ({
+    recolorables: [], borderables: [], fontEditable: undefined, fontSizeable: undefined
+  }),
+  mapToEditPanelValues: (c) => new Map([["game_title", c.game_title || defaultConfig.game_title]])
+});
+
+// Data
+const itemsA = [
+  { id: 0, text: "Vàng được dùng làm đồ trang sức" },
+  { id: 1, text: "Đồng được dùng làm lõi dây dẫn điện" },
+  { id: 2, text: "Nhôm được dùng làm xoong, nồi, chảo" },
+  { id: 3, text: "Thép được sử dụng trong xây dựng, cầu đường" },
+  { id: 4, text: "Nhôm được dùng làm dây dẫn điện cao thế" }
+];
+const itemsB = [
+  { id: 0, text: "Do dễ dát mỏng, dễ kéo sợi, có ánh kim đẹp" },
+  { id: 1, text: "Do dẫn điện tốt" },
+  { id: 2, text: "Do dẫn nhiệt tốt" },
+  { id: 3, text: "Do cứng và bền" },
+  { id: 4, text: "Do dẫn điện tốt và là kim loại nhẹ" }
+];
+
+let selectedA = null, selectedB = null, score = 0, matched = new Set(), timer = null, seconds = 0, teamName = '', leaderboard = [];
+
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+function showScreen(id) {
+  ['startScreen','gameScreen','leaderScreen'].forEach(s => {
+    document.getElementById(s).classList.toggle('hidden', s !== id);
+    document.getElementById(s).classList.toggle('flex', s === id);
+  });
+}
+
+function startGame() {
+  teamName = document.getElementById('teamInput').value.trim();
+  if (!teamName) { document.getElementById('teamInput').style.borderColor='#ef4444'; return; }
+  score = 0; seconds = 0; matched = new Set(); selectedA = null; selectedB = null;
+  document.getElementById('scoreDisplay').textContent = 'Điểm: 0/10';
+  document.getElementById('timerDisplay').textContent = '⏱ 0s';
+  document.getElementById('resultArea').classList.add('hidden');
+  document.getElementById('linesSvg').innerHTML = '';
+  renderColumns();
+  showScreen('gameScreen');
+  timer = setInterval(() => { seconds++; document.getElementById('timerDisplay').textContent = `⏱ ${seconds}s`; }, 1000);
+}
+
+let shuffledB;
+function renderColumns() {
+  shuffledB = shuffle(itemsB);
+  const colA = document.getElementById('colA');
+  const colB = document.getElementById('colB');
+  colA.innerHTML = itemsA.map(i => `<div class="item-a cursor-pointer border-2 border-slate-600 bg-slate-800 rounded-xl px-6 py-4 text-3xl font-medium transition hover:border-cyan-400" data-id="${i.id}">${i.text}</div>`).join('');
+  colB.innerHTML = shuffledB.map(i => `<div class="item-b cursor-pointer border-2 border-slate-600 bg-slate-800 rounded-xl px-6 py-4 text-3xl font-medium transition hover:border-purple-400" data-id="${i.id}">${i.text}</div>`).join('');
+  
+  colA.querySelectorAll('.item-a').forEach(el => el.addEventListener('click', () => selectA(+el.dataset.id, el)));
+  colB.querySelectorAll('.item-b').forEach(el => el.addEventListener('click', () => selectB(+el.dataset.id, el)));
+}
+
+function selectA(id, el) {
+  if (matched.has(id)) return;
+  document.querySelectorAll('.item-a').forEach(e => e.classList.remove('selected-a'));
+  el.classList.add('selected-a');
+  selectedA = { id, el };
+  tryMatch();
+}
+
+function selectB(id, el) {
+  if (matched.has('b'+id)) return;
+  document.querySelectorAll('.item-b').forEach(e => e.classList.remove('selected-b'));
+  el.classList.add('selected-b');
+  selectedB = { id, el };
+  tryMatch();
+}
+
+function tryMatch() {
+  if (selectedA === null || selectedB === null) return;
+  const correct = selectedA.id === selectedB.id;
+  if (correct) {
+    score += 2;
+    matched.add(selectedA.id);
+    matched.add('b'+selectedB.id);
+    selectedA.el.classList.add('item-correct');
+    selectedB.el.classList.add('item-correct');
+    selectedA.el.classList.remove('selected-a');
+    selectedB.el.classList.remove('selected-b');
+    drawLine(selectedA.el, selectedB.el, true);
+  } else {
+    selectedA.el.classList.add('item-wrong');
+    selectedB.el.classList.add('item-wrong');
+    setTimeout(() => {
+      selectedA.el.classList.remove('item-wrong','selected-a');
+      selectedB.el.classList.remove('item-wrong','selected-b');
+    }, 500);
+  }
+  document.getElementById('scoreDisplay').textContent = `Điểm: ${score}/10`;
+  selectedA = null; selectedB = null;
+  if (score === 10) endGame();
+}
+
+function drawLine(elA, elB, correct) {
+  const svg = document.getElementById('linesSvg');
+  const rect = svg.getBoundingClientRect();
+  const rA = elA.getBoundingClientRect();
+  const rB = elB.getBoundingClientRect();
+  const x1 = rA.right - rect.left, y1 = rA.top + rA.height/2 - rect.top;
+  const x2 = rB.left - rect.left, y2 = rB.top + rB.height/2 - rect.top;
+  const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+  line.setAttribute('x1',x1); line.setAttribute('y1',y1);
+  line.setAttribute('x2',x2); line.setAttribute('y2',y2);
+  line.classList.add(correct ? 'line-correct' : 'line-wrong');
+  svg.appendChild(line);
+}
+
+async function endGame() {
+  clearInterval(timer);
+  document.getElementById('resultArea').classList.remove('hidden');
+  document.getElementById('resultText').textContent = `🎉 Hoàn thành! ${score} điểm - ${seconds}s`;
+  if (leaderboard.length < 999) {
+    await window.dataSdk.create({ team_name: teamName, score, time_seconds: seconds, completed_at: new Date().toISOString() });
+  }
+}
+
+function renderLeaderboard() {
+  const list = document.getElementById('leaderList');
+  const sorted = [...leaderboard].sort((a,b) => b.score - a.score || a.time_seconds - b.time_seconds);
+  if (!sorted.length) { list.innerHTML = '<p class="text-center text-slate-400 text-2xl">Chưa có dữ liệu</p>'; return; }
+  list.innerHTML = sorted.map((r,i) => `<div class="flex justify-between items-center bg-slate-800 rounded-lg px-6 py-4 border-2 border-slate-700">
+    <span class="font-bold text-3xl ${i<3?'text-yellow-400':'text-slate-300'}">#${i+1} ${r.team_name}</span>
+    <span class="text-2xl text-cyan-400">${r.score} đ - ${r.time_seconds}s</span>
+  </div>`).join('');
+}
+
+// Data SDK
+window.dataSdk.init({
+  onDataChanged(data) { leaderboard = data; }
+});
+
+// Events
+document.getElementById('startBtn').addEventListener('click', startGame);
+document.getElementById('showRankBtn').addEventListener('click', () => { renderLeaderboard(); showScreen('leaderScreen'); });
+document.getElementById('backBtn').addEventListener('click', () => showScreen('startScreen'));
+document.getElementById('backFromRank').addEventListener('click', () => showScreen('startScreen'));
+document.getElementById('clearBtn').addEventListener('click', () => document.getElementById('deleteConfirm').classList.remove('hidden'));
+document.getElementById('cancelDelete').addEventListener('click', () => { document.getElementById('deleteConfirm').classList.add('hidden'); document.getElementById('pwError').classList.add('hidden'); });
+document.getElementById('confirmDelete').addEventListener('click', async () => {
+  if (document.getElementById('pwInput').value === 'Giaovien123') {
+    for (const r of [...leaderboard]) { await window.dataSdk.delete(r); }
+    document.getElementById('deleteConfirm').classList.add('hidden');
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwError').classList.add('hidden');
+    renderLeaderboard();
+  } else {
+    document.getElementById('pwError').classList.remove('hidden');
+  }
+});
+
+lucide.createIcons();
+</script>
+ </body>
+</html>
